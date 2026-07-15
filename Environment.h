@@ -15,7 +15,7 @@ private:
     std::unordered_map<std::string, CustomFunction> functions;
 
 public:
-    void defineVariable(const std::string& name, double value);
+    bool defineVariable(const std::string& name, double value);
     double getVariable(const std::string& name) const;
 
     void defineFunction(const std::string& name, const std::vector<std::string>& argNames, const std::vector<Token>& postfixBody);

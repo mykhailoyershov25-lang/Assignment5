@@ -67,8 +67,9 @@ void Repl::run() {
             Evaluator evaluator;
             double result = evaluator.evaluate(postfix, env);
 
-            env.defineVariable(tokens[1].value, result);
-            std::cout << tokens[1].value << " = " << result << std::endl;
+            if (env.defineVariable(tokens[1].value, result)) {
+                std::cout << tokens[1].value << " = " << result << std::endl;
+            }
             continue;
             }
 

@@ -2,12 +2,13 @@
 #include <iostream>
 #include <stdexcept>
 
-void Environment::defineVariable(const std::string& name, double value) {
+bool Environment::defineVariable(const std::string& name, double value) {
     if (variables.count(name) > 0) {
         std::cout << "Error: variable " << name << " is immutable and cannot be redefined!\n";
-        return;
+        return false;
     }
     variables[name] = value;
+    return true;
 }
 
 double Environment::getVariable(const std::string& name) const {
